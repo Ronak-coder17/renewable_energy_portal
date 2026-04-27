@@ -1,0 +1,178 @@
+/* =====================================================
+   hero.css — Hero Section & Counters Strip
+   ===================================================== */
+
+/* Hero Section */
+#home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background gradient mesh */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, #00cc4422 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, #0077cc18 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 10%, #f5c40018 0%, transparent 60%);
+}
+
+/* Floating blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation: blobFloat 8s ease-in-out infinite;
+}
+.blob1 { width: 400px; height: 400px; background: radial-gradient(#4db870, #00cc44); top: -100px; right: -80px; animation-delay: 0s; }
+.blob2 { width: 300px; height: 300px; background: radial-gradient(#f5c400, #ff9900); bottom: 10%; left: -60px;  animation-delay: -3s; }
+.blob3 { width: 250px; height: 250px; background: radial-gradient(#0099ff, #0044aa); top: 40%;  right: 15%;   animation-delay: -5s; }
+
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(20px, -20px) scale(1.08); }
+}
+
+/* Hero content */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--green-glow);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.hero-title {
+  animation: fadeInUp 0.8s 0.1s ease both;
+  background: linear-gradient(135deg, var(--text) 30%, var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-bottom: 0.1em;
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  margin: 1.2rem 0 2.2rem;
+  animation: fadeInUp 0.8s 0.2s ease both;
+  max-width: 520px;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s 0.3s ease both;
+}
+
+/* Hero stats */
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  animation: fadeInUp 0.8s 0.4s ease both;
+}
+.hero-stat .num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--green);
+}
+.hero-stat .lbl {
+  font-size: 0.82rem;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Hero SVG visual */
+.hero-visual {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(200px, 30vw, 380px);
+  z-index: 1;
+  animation: fadeInUp 0.8s 0.2s ease both;
+}
+
+/* Animated sun rings */
+.sun-ring {
+  animation: rotateSun 20s linear infinite;
+  transform-origin: center;
+}
+@keyframes rotateSun { to { transform: rotate(360deg); } }
+
+.sun-pulse {
+  animation: pulseSun 3s ease-in-out infinite;
+}
+@keyframes pulseSun {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+/* =====================================================
+   Counters Strip
+   ===================================================== */
+#counters {
+  background: linear-gradient(135deg, var(--green) 0%, #00994d 60%, #007a3d 100%);
+  color: #fff;
+  padding: clamp(40px, 6vw, 70px) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dot pattern overlay */
+#counters::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.counters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  position: relative;
+}
+
+.counter-item { text-align: center; }
+
+.counter-num {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.counter-lbl {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  margin-top: 0.4rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

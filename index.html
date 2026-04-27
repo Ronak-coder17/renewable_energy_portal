@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GreenVolt — Renewable Energy Awareness Portal</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/navbar.css"/>
+  <link rel="stylesheet" href="css/hero.css"/>
+  <link rel="stylesheet" href="css/sections.css"/>
+  <link rel="stylesheet" href="css/cards.css"/>
+  <link rel="stylesheet" href="css/calculator.css"/>
+  <link rel="stylesheet" href="css/contact.css"/>
+  <link rel="stylesheet" href="css/footer.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" aria-label="GreenVolt Home">
+      <span class="leaf">🌿</span>
+      Green<span class="green-text">Volt</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#energy">Energy Types</a></li>
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#schemes">Schemes</a></li>
+      <li><a href="#stories">Stories</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button id="darkToggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+<section id="home">
+  <div class="hero-bg">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <!-- Animated Sun SVG -->
+  <div class="hero-visual" aria-hidden="true">
+    <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="190" cy="190" r="175" fill="none" stroke="#f5c40020" stroke-width="1"/>
+      <g class="sun-ring" transform-origin="190 190">
+        <line x1="190" y1="20"  x2="190" y2="60"  stroke="#f5c400" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <line x1="190" y1="320" x2="190" y2="360" stroke="#f5c400" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <line x1="20"  y1="190" x2="60"  y2="190" stroke="#f5c400" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <line x1="320" y1="190" x2="360" y2="190" stroke="#f5c400" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <line x1="57"  y1="57"  x2="85"  y2="85"  stroke="#f5c400" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        <line x1="295" y1="295" x2="323" y2="323" stroke="#f5c400" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        <line x1="323" y1="57"  x2="295" y2="85"  stroke="#f5c400" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        <line x1="57"  y1="323" x2="85"  y2="295" stroke="#f5c400" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      </g>
+      <circle cx="190" cy="190" r="120" fill="none" stroke="#4db87030" stroke-width="1" stroke-dasharray="5 8"/>
+      <g transform="translate(270,110)">
+        <rect x="-3" y="0" width="6" height="60" rx="3" fill="#4db870"/>
+        <ellipse cx="0" cy="0" rx="5" ry="22" fill="#4db870" transform="rotate(0)"/>
+        <ellipse cx="0" cy="0" rx="5" ry="22" fill="#4db870" transform="rotate(120)"/>
+        <ellipse cx="0" cy="0" rx="5" ry="22" fill="#4db870" transform="rotate(240)"/>
+        <circle cx="0" cy="0" r="5" fill="#1a8a3a"/>
+      </g>
+      <g transform="translate(100,260)">
+        <rect x="-28" y="-20" width="56" height="40" rx="4" fill="#fbbf24" opacity=".9"/>
+        <line x1="-28" y1="-7" x2="28" y2="-7" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="-28" y1="7"  x2="28" y2="7"  stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="-9"  y1="-20" x2="-9" y2="20" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="9"   y1="-20" x2="9"  y2="20" stroke="#f59e0b" stroke-width="1.5"/>
+      </g>
+      <circle cx="190" cy="190" r="80" fill="url(#sunGrad)" class="sun-pulse"/>
+      <circle cx="190" cy="190" r="65" fill="#f5c400" opacity=".9" class="sun-pulse"/>
+      <text x="190" y="197" text-anchor="middle" font-size="32" font-family="sans-serif">⚡</text>
+      <defs>
+        <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#fffde0"/>
+          <stop offset="100%" stop-color="#f5c40000"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">🌱 India's Renewable Future</div>
+      <h1 class="hero-title">Power the Planet<br/>with Clean Energy</h1>
+      <p class="hero-sub">
+        Discover solar, wind, and biogas energy solutions. Learn about government
+        subsidies, calculate your savings, and join millions going green across India.
+      </p>
+      <div class="hero-ctas">
+        <a href="#energy"     class="btn-primary">⚡ Explore Energy Types</a>
+        <a href="#calculator" class="btn-outline">💰 Calculate Savings</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num" data-count="500" data-suffix="GW">0</div>
+          <div class="lbl">India's 2030 Target</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="178" data-suffix="GW">0</div>
+          <div class="lbl">Installed Capacity</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num" data-count="44" data-suffix="%">0</div>
+          <div class="lbl">CO₂ Reduction Goal</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     COUNTERS STRIP
+===================================================== -->
+<section id="counters">
+  <div class="container">
+    <div class="counters-grid">
+      <div class="counter-item reveal">
+        <div class="counter-num" data-count="1200" data-suffix="M+">0</div>
+        <div class="counter-lbl">Tonnes CO₂ Saved Annually</div>
+      </div>
+      <div class="counter-item reveal">
+        <div class="counter-num" data-count="72" data-suffix="GW">0</div>
+        <div class="counter-lbl">Solar Capacity in India</div>
+      </div>
+      <div class="counter-item reveal">
+        <div class="counter-num" data-count="45" data-suffix="GW">0</div>
+        <div class="counter-lbl">Wind Power Installed</div>
+      </div>
+      <div class="counter-item reveal">
+        <div class="counter-num" data-count="10" data-suffix="M+">0</div>
+        <div class="counter-lbl">Households Powered</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     ENERGY TYPES
+===================================================== -->
+<section id="energy" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">☀️ Clean Energy Sources</div>
+      <h2 class="section-title">Types of Renewable Energy</h2>
+      <p class="section-sub">Explore the three major renewable energy sources powering India's green revolution — each with unique advantages, applications, and cost profiles.</p>
+    </div>
+
+    <div class="grid-3">
+
+      <!-- SOLAR CARD -->
+      <div class="energy-card solar reveal">
+        <div class="energy-card-header">
+          <svg class="energy-illus" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(80,40)">
+              <circle r="22" fill="#fbbf24"/>
+              <g class="sun-ring">
+                <line x1="0"   y1="-32" x2="0"   y2="-26" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <line x1="0"   y1="32"  x2="0"   y2="26"  stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <line x1="-32" y1="0"   x2="-26" y2="0"   stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <line x1="32"  y1="0"   x2="26"  y2="0"   stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <line x1="-22" y1="-22" x2="-18" y2="-18" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <line x1="22"  y1="22"  x2="18"  y2="18"  stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <line x1="22"  y1="-22" x2="18"  y2="-18" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <line x1="-22" y1="22"  x2="-18" y2="18"  stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g transform="translate(20,80)">
+              <rect width="120" height="30" rx="4" fill="#1e40af"/>
+              <rect x="2"  y="2" width="36" height="26" rx="2" fill="#3b82f6" opacity=".7"/>
+              <rect x="42" y="2" width="36" height="26" rx="2" fill="#3b82f6" opacity=".7"/>
+              <rect x="82" y="2" width="36" height="26" rx="2" fill="#3b82f6" opacity=".7"/>
+              <line x1="20"  y1="2" x2="20"  y2="28" stroke="#1e40af" stroke-width="1"/>
+              <line x1="60"  y1="2" x2="60"  y2="28" stroke="#1e40af" stroke-width="1"/>
+              <line x1="100" y1="2" x2="100" y2="28" stroke="#1e40af" stroke-width="1"/>
+              <line x1="2"   y1="15" x2="38"  y2="15" stroke="#1e40af" stroke-width="1"/>
+              <line x1="42"  y1="15" x2="78"  y2="15" stroke="#1e40af" stroke-width="1"/>
+              <line x1="82"  y1="15" x2="118" y2="15" stroke="#1e40af" stroke-width="1"/>
+            </g>
+            <line x1="80" y1="62" x2="50"  y2="80" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3" opacity=".6"/>
+            <line x1="80" y1="62" x2="80"  y2="80" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3" opacity=".6"/>
+            <line x1="80" y1="62" x2="110" y2="80" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3" opacity=".6"/>
+          </svg>
+          <div class="energy-icon solar-icon">☀️</div>
+          <h3>Solar Energy</h3>
+          <p class="card-desc">Harnessing sunlight through photovoltaic cells and solar thermal systems to generate clean electricity.</p>
+        </div>
+        <div class="energy-card-body">
+          <div class="tag">⚡ Avg Cost: ₹50,000–₹80,000 per kW</div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>Advantages</h5>
+              <ul>
+                <li>Zero fuel cost</li>
+                <li>Low maintenance</li>
+                <li>25+ year lifespan</li>
+                <li>Grid-tie savings</li>
+                <li>Govt. subsidies</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Disadvantages</h5>
+              <ul>
+                <li>High initial cost</li>
+                <li>Weather dependent</li>
+                <li>Storage needed</li>
+                <li>Space required</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIND CARD -->
+      <div class="energy-card wind reveal" style="transition-delay:.1s">
+        <div class="energy-card-header">
+          <svg class="energy-illus" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <style>.spin-blade{animation:spinBlade 3s linear infinite;transform-origin:0 0;}@keyframes spinBlade{to{transform:rotate(360deg);}}</style>
+            <ellipse cx="30"  cy="30" rx="22" ry="12" fill="#e0f2fe" opacity=".6"/>
+            <ellipse cx="50"  cy="24" rx="18" ry="10" fill="#bae6fd" opacity=".5"/>
+            <ellipse cx="130" cy="35" rx="20" ry="10" fill="#e0f2fe" opacity=".5"/>
+            <rect x="77" y="50" width="6" height="65" rx="3" fill="#94a3b8"/>
+            <rect x="78" y="110" width="20" height="5" rx="2" fill="#64748b"/>
+            <g transform="translate(80,50)" class="spin-blade">
+              <ellipse cx="0" cy="-25" rx="5" ry="22" fill="#38bdf8" opacity=".85"/>
+              <ellipse cx="0" cy="-25" rx="5" ry="22" fill="#38bdf8" opacity=".85" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-25" rx="5" ry="22" fill="#38bdf8" opacity=".85" transform="rotate(240)"/>
+              <circle cx="0" cy="0" r="6" fill="#0284c7"/>
+            </g>
+            <path d="M10,60 Q30,55 50,60"   fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            <path d="M5,72  Q30,67 55,72"   fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+            <path d="M110,70 Q130,65 150,70" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+          </svg>
+          <div class="energy-icon wind-icon">💨</div>
+          <h3>Wind Energy</h3>
+          <p class="card-desc">Wind turbines convert kinetic energy of wind into electrical power — India ranks 4th globally in wind capacity.</p>
+        </div>
+        <div class="energy-card-body">
+          <div class="tag">⚡ Avg Cost: ₹6–8 Cr per MW (large scale)</div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>Advantages</h5>
+              <ul>
+                <li>No water usage</li>
+                <li>Dual land use</li>
+                <li>Low operating cost</li>
+                <li>Scalable</li>
+                <li>Clean output</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Disadvantages</h5>
+              <ul>
+                <li>Wind variability</li>
+                <li>Noise pollution</li>
+                <li>Wildlife impact</li>
+                <li>Remote areas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIOGAS CARD -->
+      <div class="energy-card biogas reveal" style="transition-delay:.2s">
+        <div class="energy-card-header">
+          <svg class="energy-illus" viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+            <style>
+              .flame-anim{animation:flameFlicker 1s ease-in-out infinite alternate;}
+              .bubble{animation:bubbleRise 2s ease-in-out infinite;}
+              @keyframes flameFlicker{from{transform:scaleX(1) scaleY(1);}to{transform:scaleX(1.1) scaleY(0.9);}}
+              @keyframes bubbleRise{0%,100%{transform:translateY(0);opacity:.4;}50%{transform:translateY(-10px);opacity:.1;}}
+            </style>
+            <ellipse cx="80" cy="95" rx="45" ry="12" fill="#a7f3d0" opacity=".5"/>
+            <rect x="35" y="55" width="90" height="40" rx="8" fill="#34d399" opacity=".7"/>
+            <ellipse cx="80" cy="55" rx="45" ry="14" fill="#6ee7b7"/>
+            <rect x="110" y="20" width="8" height="36" rx="4" fill="#64748b"/>
+            <g transform="translate(114,16)" class="flame-anim">
+              <ellipse cx="0" cy="0"  rx="8" ry="14" fill="#f97316" opacity=".9"/>
+              <ellipse cx="0" cy="4"  rx="5" ry="9"  fill="#fbbf24"/>
+              <ellipse cx="0" cy="6"  rx="3" ry="6"  fill="#fef3c7"/>
+            </g>
+            <circle cx="60" cy="65" r="5" fill="#fff" opacity=".4" class="bubble" style="animation-delay:0s"/>
+            <circle cx="80" cy="70" r="3" fill="#fff" opacity=".3" class="bubble" style="animation-delay:.7s"/>
+            <circle cx="95" cy="62" r="4" fill="#fff" opacity=".35" class="bubble" style="animation-delay:1.3s"/>
+            <text x="80" y="80" text-anchor="middle" font-size="11" fill="#065f46" font-weight="600">Organic Waste</text>
+          </svg>
+          <div class="energy-icon biogas-icon">🌿</div>
+          <h3>Biogas Energy</h3>
+          <p class="card-desc">Anaerobic digestion of organic waste produces methane-rich biogas for cooking, heating, and electricity generation.</p>
+        </div>
+        <div class="energy-card-body">
+          <div class="tag">⚡ Avg Cost: ₹15,000–₹40,000 per plant</div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>Advantages</h5>
+              <ul>
+                <li>Waste management</li>
+                <li>24/7 availability</li>
+                <li>Organic fertilizer</li>
+                <li>Rural-friendly</li>
+                <li>Carbon neutral</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Disadvantages</h5>
+              <ul>
+                <li>Feedstock needed</li>
+                <li>H₂S risk</li>
+                <li>Seasonal output</li>
+                <li>Odour issues</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     COST-BENEFIT CALCULATOR
+===================================================== -->
+<section id="calculator" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">💰 Financial Analysis</div>
+      <h2 class="section-title">Cost-Benefit Calculator</h2>
+      <p class="section-sub">Enter your installation details to calculate payback period, estimated savings, and ROI over 25 years.</p>
+    </div>
+
+    <div class="calc-wrap reveal">
+      <div class="calc-form">
+        <h3>📊 Your Energy Data</h3>
+        <div class="form-group">
+          <label>Energy Type</label>
+          <select id="energyType">
+            <option value="solar">☀️ Solar PV System</option>
+            <option value="wind">💨 Wind Turbine</option>
+            <option value="biogas">🌿 Biogas Plant</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>System Capacity (kW)</label>
+          <input type="number" id="capacity" placeholder="e.g. 5" min="1" max="1000" value="5"/>
+        </div>
+        <div class="form-group">
+          <label>Installation Cost (₹)</label>
+          <input type="number" id="installCost" placeholder="e.g. 300000" value="300000"/>
+        </div>
+        <div class="form-group">
+          <label>Monthly Units Generated (kWh)</label>
+          <input type="number" id="monthlyUnits" placeholder="e.g. 600" value="600"/>
+        </div>
+        <div class="form-group">
+          <label>Current Electricity Bill (₹/month)</label>
+          <input type="number" id="monthlyBill" placeholder="e.g. 3500" value="3500"/>
+        </div>
+        <div class="form-group">
+          <label>Govt. Subsidy Received (₹)</label>
+          <input type="number" id="subsidy" placeholder="e.g. 78000" value="78000"/>
+        </div>
+        <div class="form-group">
+          <label>Annual Maintenance Cost (₹)</label>
+          <input type="number" id="maintenance" placeholder="e.g. 5000" value="5000"/>
+        </div>
+        <button class="calc-btn" id="calcBtn">⚡ Calculate Now</button>
+      </div>
+
+      <div class="calc-results" id="calcResults">
+        <div class="result-card">
+          <div class="val" id="res-payback">—</div>
+          <div class="label">📅 Payback Period (Years)</div>
+        </div>
+        <div class="result-card">
+          <div class="val" id="res-annual">—</div>
+          <div class="label">💵 Annual Savings (₹)</div>
+        </div>
+        <div class="result-card">
+          <div class="val" id="res-lifetime">—</div>
+          <div class="label">🏆 25-Year Net Profit (₹)</div>
+        </div>
+        <div class="result-card">
+          <div class="val" id="res-co2">—</div>
+          <div class="label">🌍 CO₂ Avoided/Year (kg)</div>
+        </div>
+        <div class="chart-container">
+          <canvas id="savingsChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     GOVERNMENT SCHEMES
+===================================================== -->
+<section id="schemes" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">🏛️ Policy &amp; Incentives</div>
+      <h2 class="section-title">Government Schemes (India)</h2>
+      <p class="section-sub">Central and state government programs offering subsidies, loans, and incentives for renewable energy adoption.</p>
+    </div>
+
+    <div class="grid-2 reveal">
+
+      <div class="scheme-card">
+        <div class="scheme-header scheme-yellow">
+          <div class="scheme-icon scheme-icon-yellow">☀️</div>
+          <div>
+            <h4>PM Surya Ghar: Muft Bijli Yojana</h4>
+            <span class="badge badge-green">Active 2024</span>
+            <span class="badge badge-yellow">Residential</span>
+          </div>
+        </div>
+        <div class="scheme-body">
+          <p>₹75,000 crore scheme to install rooftop solar on 1 crore households, providing up to 300 units of free electricity per month.</p>
+          <div>
+            <span class="badge badge-green">₹30,000 for 1kW</span>
+            <span class="badge badge-green">₹60,000 for 2kW</span>
+            <span class="badge badge-green">₹78,000 for 3kW+</span>
+          </div>
+          <div class="scheme-meta">
+            <span>👥 All residential households</span>
+            <span>🏦 Low-interest bank loans</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scheme-card">
+        <div class="scheme-header scheme-blue">
+          <div class="scheme-icon scheme-icon-blue">🌬️</div>
+          <div>
+            <h4>National Wind-Solar Hybrid Policy</h4>
+            <span class="badge badge-blue">MNRE</span>
+            <span class="badge badge-yellow">Commercial</span>
+          </div>
+        </div>
+        <div class="scheme-body">
+          <p>Promotes large-scale wind-solar hybrid projects to optimize land and grid infrastructure use, with must-run status.</p>
+          <div>
+            <span class="badge badge-blue">Waiver of inter-state charges</span>
+            <span class="badge badge-blue">Open access benefits</span>
+            <span class="badge badge-blue">RPO compliance</span>
+          </div>
+          <div class="scheme-meta">
+            <span>🏭 Industrial &amp; utility scale</span>
+            <span>📋 Min. 25% hybrid ratio</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scheme-card">
+        <div class="scheme-header scheme-green">
+          <div class="scheme-icon scheme-icon-green">🌿</div>
+          <div>
+            <h4>National Biogas Programme (NBP)</h4>
+            <span class="badge badge-green">MNRE / MoPNG</span>
+            <span class="badge badge-green">Rural Focus</span>
+          </div>
+        </div>
+        <div class="scheme-body">
+          <p>Provides central financial assistance for family-type biogas plants in rural areas for cooking energy and sanitation.</p>
+          <div>
+            <span class="badge badge-green">₹10,000–₹18,500 CFA per plant</span>
+            <span class="badge badge-green">SC/ST: additional ₹1,200</span>
+          </div>
+          <div class="scheme-meta">
+            <span>🏡 Rural households</span>
+            <span>🐄 Cattle/poultry farmers</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scheme-card">
+        <div class="scheme-header scheme-purple">
+          <div class="scheme-icon scheme-icon-purple">🏦</div>
+          <div>
+            <h4>Pradhan Mantri KUSUM Yojana</h4>
+            <span class="badge badge-blue">Agriculture</span>
+            <span class="badge badge-yellow">Solar Pumps</span>
+          </div>
+        </div>
+        <div class="scheme-body">
+          <p>Aims to solarize 35 lakh pumps with grid-connected solar power plants on barren land. Extra power sold to DISCOMs.</p>
+          <div>
+            <span class="badge badge-blue">60% central subsidy</span>
+            <span class="badge badge-blue">30% state subsidy</span>
+            <span class="badge badge-yellow">10% farmer share</span>
+          </div>
+          <div class="scheme-meta">
+            <span>👨‍🌾 Farmers &amp; cooperatives</span>
+            <span>💧 Solar irrigation pumps</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scheme-card">
+        <div class="scheme-header scheme-red">
+          <div class="scheme-icon scheme-icon-red">🏢</div>
+          <div>
+            <h4>PLI Scheme — Solar PV Modules</h4>
+            <span class="badge badge-green">₹24,000 Cr Budget</span>
+            <span class="badge badge-blue">Manufacturing</span>
+          </div>
+        </div>
+        <div class="scheme-body">
+          <p>Production Linked Incentive for domestic manufacturing of high-efficiency solar PV modules to reduce import dependency.</p>
+          <div>
+            <span class="badge badge-green">5 year incentive period</span>
+            <span class="badge badge-blue">ISTS waiver</span>
+            <span class="badge badge-yellow">10 GW domestic capacity</span>
+          </div>
+          <div class="scheme-meta">
+            <span>🏭 PV module manufacturers</span>
+            <span>📈 Make in India initiative</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scheme-card">
+        <div class="scheme-header scheme-teal">
+          <div class="scheme-icon scheme-icon-teal">⚡</div>
+          <div>
+            <h4>Green Energy Corridor (GEC)</h4>
+            <span class="badge badge-green">Grid Integration</span>
+            <span class="badge badge-blue">Transmission</span>
+          </div>
+        </div>
+        <div class="scheme-body">
+          <p>Dedicated transmission infrastructure to evacuate 20 GW of renewable energy from solar/wind-rich states to load centres.</p>
+          <div>
+            <span class="badge badge-green">₹12,000 Cr investment</span>
+            <span class="badge badge-blue">5 states covered</span>
+            <span class="badge badge-green">GIS substations</span>
+          </div>
+          <div class="scheme-meta">
+            <span>🔌 State DISCOMs</span>
+            <span>📡 Real-time grid monitoring</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     SUCCESS STORIES
+===================================================== -->
+<section id="stories" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">🌍 Real Impact</div>
+      <h2 class="section-title">Success Stories</h2>
+      <p class="section-sub">Real-world examples of renewable energy transforming communities, businesses, and households across India.</p>
+    </div>
+
+    <div class="grid-3">
+
+      <div class="story-card reveal">
+        <div class="story-img story-solar">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <rect x="20" y="70" width="80" height="40" rx="4" fill="#92400e" opacity=".5"/>
+            <polygon points="10,60 60,30 110,60" fill="#b45309" opacity=".7"/>
+            <rect x="30" y="38" width="15" height="12" rx="1" fill="#1e40af" opacity=".9"/>
+            <rect x="48" y="33" width="15" height="12" rx="1" fill="#1e40af" opacity=".9"/>
+            <rect x="66" y="38" width="15" height="12" rx="1" fill="#1e40af" opacity=".9"/>
+            <circle cx="95" cy="22" r="14" fill="#fbbf24"/>
+          </svg>
+        </div>
+        <div class="story-body">
+          <span class="tag">☀️ Solar | Rajasthan</span>
+          <h3>Ram Lal's Rooftop Revolution</h3>
+          <p class="story-quote">"My electricity bill went from ₹4,200 to almost zero. The system paid back in under 5 years."</p>
+          <p>A Jaipur farmer installed a 5kW rooftop solar system under PM Surya Ghar. With ₹78,000 subsidy, net cost was just ₹2.2 lakh. He now earns extra income selling surplus power to the grid.</p>
+          <div class="story-stats-row">
+            <span class="story-stat">💰 ₹50,400/yr savings</span>
+            <span class="story-stat">🌍 2.5T CO₂ avoided</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card reveal" style="transition-delay:.1s">
+        <div class="story-img story-biogas">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <rect x="15" y="70" width="30" height="35" rx="2" fill="#6b7280" opacity=".5"/>
+            <polygon points="5,70 30,50 55,70" fill="#9ca3af" opacity=".7"/>
+            <rect x="65" y="75" width="30" height="30" rx="2" fill="#6b7280" opacity=".5"/>
+            <ellipse cx="60" cy="90" rx="25" ry="18" fill="#34d399" opacity=".6"/>
+            <rect x="78" y="60" width="5" height="31" rx="2" fill="#64748b"/>
+            <ellipse cx="80" cy="56" rx="7" ry="10" fill="#f97316" opacity=".9" class="flame-anim"/>
+            <text x="10" y="115" font-size="22">🐄</text>
+          </svg>
+        </div>
+        <div class="story-body">
+          <span class="tag">🌿 Biogas | Maharashtra</span>
+          <h3>Nashik Village Goes Gas-Free</h3>
+          <p class="story-quote">"We saved 2 hours daily on firewood. Our children's health improved because of no indoor smoke."</p>
+          <p>A 50-household village cooperative in Nashik built community biogas plants using cattle waste. The project received ₹9 lakh under NBP and eliminated LPG dependency entirely.</p>
+          <div class="story-stats-row">
+            <span class="story-stat">🔥 50 families served</span>
+            <span class="story-stat">🌿 12T CO₂/year</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card reveal" style="transition-delay:.2s">
+        <div class="story-img story-wind">
+          <svg width="120" height="120" viewBox="0 0 120 120">
+            <rect x="20" y="55" width="80" height="55" rx="3" fill="#475569" opacity=".5"/>
+            <rect x="30" y="45" width="60" height="12" rx="2" fill="#1e40af" opacity=".7"/>
+            <rect x="37" y="5" width="6" height="41" rx="3" fill="#94a3b8"/>
+            <g transform="translate(40,5)" class="spin-blade">
+              <ellipse cx="0" cy="-12" rx="3" ry="10" fill="#38bdf8" opacity=".8"/>
+              <ellipse cx="0" cy="-12" rx="3" ry="10" fill="#38bdf8" opacity=".8" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-12" rx="3" ry="10" fill="#38bdf8" opacity=".8" transform="rotate(240)"/>
+              <circle cx="0" cy="0" r="3" fill="#0284c7"/>
+            </g>
+            <text x="50" y="92" font-size="28" fill="#10b981" opacity=".8">₹</text>
+          </svg>
+        </div>
+        <div class="story-body">
+          <span class="tag">💨 Wind+Solar | Tamil Nadu</span>
+          <h3>Textile Mill's ₹2Cr Annual Saving</h3>
+          <p class="story-quote">"We went from 100% grid power to 60% renewable in 18 months. ROI was faster than expected."</p>
+          <p>A Coimbatore textile unit installed a 500kW solar rooftop + 2MW wind PPA. Energy costs dropped by 42%, saving ₹2.1 crore annually while reducing carbon footprint by 4,200 tonnes/year.</p>
+          <div class="story-stats-row">
+            <span class="story-stat">⚡ 2.5MW hybrid</span>
+            <span class="story-stat">🌍 4,200T CO₂/yr</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     CONTACT / FEEDBACK
+===================================================== -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">📞 Get In Touch</div>
+      <h2 class="section-title">Contact &amp; Feedback</h2>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-info reveal-l">
+        <h3>Let's Build a Greener India Together</h3>
+        <p>Have questions about renewable energy adoption, government schemes, or want to share your success story? We'd love to hear from you.</p>
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div>
+            <h5>Email</h5>
+            <p>info@greenvolt.in</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <h5>MNRE Helpline</h5>
+            <p>1800-180-3333 (Toll Free)</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🏛️</div>
+          <div>
+            <h5>Ministry of New &amp; Renewable Energy</h5>
+            <p>Block 14, CGO Complex, Lodhi Road, New Delhi</p>
+          </div>
+        </div>
+        <div class="card mini-chart-card">
+          <h5>⚡ India's Renewable Mix 2024</h5>
+          <canvas id="mixChart" height="160"></canvas>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <div class="contact-form-box">
+          <h3>Send a Message</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="fname" placeholder="Your name" autocomplete="name"/>
+                <div class="field-err" id="err-fname">Please enter your name.</div>
+              </div>
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" id="femail" placeholder="you@example.com" autocomplete="email"/>
+                <div class="field-err" id="err-femail">Please enter a valid email.</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone (optional)</label>
+              <input type="tel" id="fphone" placeholder="+91 98765 43210" autocomplete="tel"/>
+            </div>
+            <div class="form-group">
+              <label>Topic *</label>
+              <select id="ftopic">
+                <option value="">— Select a topic —</option>
+                <option>Solar Energy Inquiry</option>
+                <option>Wind Energy Inquiry</option>
+                <option>Biogas Inquiry</option>
+                <option>Government Schemes</option>
+                <option>Share Success Story</option>
+                <option>Other</option>
+              </select>
+              <div class="field-err" id="err-ftopic">Please select a topic.</div>
+            </div>
+            <div class="form-group">
+              <label>Message *</label>
+              <textarea id="fmessage" rows="5" placeholder="Write your message here…"></textarea>
+              <div class="field-err" id="err-fmessage">Message must be at least 10 characters.</div>
+            </div>
+            <button type="submit" class="calc-btn">🚀 Send Message</button>
+          </form>
+          <div class="success-msg" id="successMsg">
+            ✅ Thank you! Your message has been sent. We'll get back to you within 24 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="leaf">🌿</span>
+          Green<span class="green-text">Volt</span>
+        </div>
+        <p>India's leading platform for renewable energy education, government scheme discovery, and green energy adoption support.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Energy Sources</h5>
+        <ul>
+          <li><a href="#energy">☀️ Solar Energy</a></li>
+          <li><a href="#energy">💨 Wind Energy</a></li>
+          <li><a href="#energy">🌿 Biogas Energy</a></li>
+          <li><a href="#calculator">💰 ROI Calculator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Government</h5>
+        <ul>
+          <li><a href="#schemes">PM Surya Ghar</a></li>
+          <li><a href="#schemes">KUSUM Yojana</a></li>
+          <li><a href="#schemes">NBP Biogas</a></li>
+          <li><a href="#schemes">PLI Solar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#stories">Success Stories</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">MNRE Portal</a></li>
+          <li><a href="#">Solar Irradiance Map</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 GreenVolt India. Built for awareness &amp; education. | Data sourced from MNRE, CEA &amp; IRENA.</p>
+      <p class="green-text">🌱 Powering a Greener Tomorrow</p>
+    </div>
+  </div>
+</footer>
+
+<!-- JavaScript Files -->
+<script src="js/darkmode.js"></script>
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/contact.js"></script>
+
+</body>
+</html>

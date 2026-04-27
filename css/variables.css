@@ -1,0 +1,49 @@
+/* =====================================================
+   variables.css — CSS Custom Properties (Design Tokens)
+   ===================================================== */
+
+/* LIGHT THEME (default) */
+:root {
+  --bg:          #f0f7f0;
+  --bg2:         #e4f0e4;
+  --surface:     #ffffff;
+  --surface2:    #f5faf5;
+  --border:      #c8e0c8;
+  --text:        #0d1f0d;
+  --text2:       #3a5a3a;
+  --text3:       #6b886b;
+
+  /* Brand Colors */
+  --green:       #1a8a3a;
+  --green-light: #4db870;
+  --green-glow:  #00ff6633;
+  --yellow:      #f5c400;
+  --yellow-dark: #c49a00;
+  --blue:        #0077cc;
+  --blue-light:  #39aeff;
+  --orange:      #e06000;
+
+  /* Component */
+  --card-shadow: 0 4px 24px rgba(0, 80, 0, 0.10);
+  --radius:      18px;
+  --nav-h:       70px;
+  --transition:  0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+  --bg:          #080f08;
+  --bg2:         #0d180d;
+  --surface:     #111a11;
+  --surface2:    #162116;
+  --border:      #1e3a1e;
+  --text:        #e4f5e4;
+  --text2:       #90c090;
+  --text3:       #557055;
+  --green:       #4db870;
+  --green-light: #80d89a;
+  --green-glow:  #00ff6622;
+  --yellow:      #ffd430;
+  --blue-light:  #66c4ff;
+  --card-shadow: 0 4px 40px rgba(0, 255, 80, 0.06);
+}

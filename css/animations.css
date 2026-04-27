@@ -1,0 +1,91 @@
+/* =====================================================
+   animations.css — Keyframes & Scroll Reveal
+   ===================================================== */
+
+/* ---- Fade In Up (hero, initial loads) ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Scroll Reveal Classes ---- */
+/* Elements start hidden, JS adds .visible when in viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-l {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-l.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-r {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-r.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger children with CSS delays */
+.reveal:nth-child(1) { transition-delay: 0s; }
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* ---- Wind blade spin ---- */
+@keyframes spinBlade {
+  to { transform: rotate(360deg); }
+}
+.spin-blade {
+  animation: spinBlade 3s linear infinite;
+  transform-origin: 0 0;
+}
+
+/* ---- Flame flicker ---- */
+@keyframes flameFlicker {
+  from { transform: scaleX(1)   scaleY(1); }
+  to   { transform: scaleX(1.1) scaleY(0.9); }
+}
+.flame-anim {
+  animation: flameFlicker 1s ease-in-out infinite alternate;
+}
+
+/* ---- Bubble rise ---- */
+@keyframes bubbleRise {
+  0%, 100% { transform: translateY(0);     opacity: 0.4; }
+  50%       { transform: translateY(-10px); opacity: 0.1; }
+}
+.bubble {
+  animation: bubbleRise 2s ease-in-out infinite;
+}
+
+/* ---- Sun ring rotate ---- */
+@keyframes rotateSun {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Sun pulse ---- */
+@keyframes pulseSun {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+/* ---- Blob float ---- */
+@keyframes blobFloat {
+  0%, 100% { transform: translate(0, 0)    scale(1); }
+  50%       { transform: translate(20px, -20px) scale(1.08); }
+}

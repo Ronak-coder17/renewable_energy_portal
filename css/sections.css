@@ -1,0 +1,18 @@
+/* =====================================================
+   sections.css — Section-level background overrides
+   ===================================================== */
+
+/* Energy section background */
+#energy { background: var(--bg2); }
+
+/* Calculator section background */
+#calculator { background: var(--bg); }
+
+/* Schemes section background */
+#schemes { background: var(--bg2); }
+
+/* Stories section background */
+#stories { background: var(--bg); }
+
+/* Contact section background */
+#contact { background: var(--bg2); }
